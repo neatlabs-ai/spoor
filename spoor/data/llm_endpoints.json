@@ -1,0 +1,25 @@
+{
+  "note": "Public LLM API endpoints. A call from a server, domain controller or other host that has no business talking to an AI API is what the FLASH calls out (Zscaler-sourced behavioral indicator). Workstations using approved AI tools are normal - add them to your allowlist.",
+  "endpoints": {
+    "api.anthropic.com": "Anthropic",
+    "api.openai.com": "OpenAI",
+    "api.deepseek.com": "DeepSeek",
+    "open.bigmodel.cn": "Zhipu GLM",
+    "api.x.ai": "xAI Grok",
+    "api.moonshot.cn": "Moonshot Kimi",
+    "api.moonshot.ai": "Moonshot Kimi",
+    "generativelanguage.googleapis.com": "Google Gemini",
+    "api.mistral.ai": "Mistral",
+    "dashscope.aliyuncs.com": "Alibaba Qwen",
+    "dashscope-intl.aliyuncs.com": "Alibaba Qwen",
+    "api.groq.com": "Groq",
+    "openrouter.ai": "OpenRouter (aggregator)",
+    "api.together.xyz": "Together AI",
+    "api.siliconflow.cn": "SiliconFlow (aggregator)",
+    "ark.cn-beijing.volces.com": "ByteDance Doubao",
+    "api.minimax.chat": "MiniMax"
+  },
+  "resellers": {
+    "xcai.pro": "LLM API reseller named in FBI FLASH-20261113-001 (verify)"
+  }
+}

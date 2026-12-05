@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>SPOOR · local hunt</title>
+<style>__CSS__</style>
+</head>
+<body>
+<script type="application/json" id="state">__STATE__</script>
+<header class="top">
+  <div class="brand">
+    <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="22" r="3.2"/><circle cx="16" cy="15" r="3.2"/><circle cx="23" cy="8" r="3.2"/><circle cx="23" cy="22" r="1.6" class="dim"/><circle cx="9" cy="8" r="1.6" class="dim"/></svg>
+    <div><div class="name">SPOOR</div><div class="sub" id="ver"></div></div>
+  </div>
+  <nav class="tabs" aria-label="Main">
+    <a href="/" id="tab-home">Hunt</a>
+    <a href="/help" id="tab-help">Help &amp; quick start</a>
+  </nav>
+  <span class="pill ok">● Running on this computer · nothing is uploaded</span>
+</header>
+
+<main id="view-home" hidden>
+  <section class="hero">
+    <h1>Find the tracks an AI attack framework leaves in your logs.</h1>
+    <p class="muted">SPOOR looks for the machine-speed behavior the FBI describes for ARTEX-style "super intelligence" attacks: login sprays through rotating proxies, sub-second retries, API schema harvesting, sequential account creation, servers calling LLM APIs, and prompt injection hidden in the content your AI tools read. <a href="/help">New here? Start with the quick start.</a></p>
+  </section>
+  <div id="error" class="error" role="alert" hidden></div>
+  <div class="layout">
+    <form id="hunt" class="card" method="post" action="/analyze" enctype="multipart/form-data">
+      <input type="hidden" name="csrf" class="csrf">
+      <div class="zone" data-input="logs">
+        <div class="zone-head"><span class="step">1</span><div><b>Logs to hunt through</b> <span class="req">the main event</span>
+          <div class="muted small">Sign-ins (Entra ID, Okta, Microsoft 365), web / IIS / Exchange, load balancers and CDNs (AWS ALB, Cloudflare, Azure Front Door), proxy or DNS, directory audit. .log .csv .json .jsonl .gz, or a .zip of them · <a href="/help#sources">where to find these</a></div></div></div>
+        <input type="file" id="logs" name="logs" multiple>
+        <div class="drop" tabindex="0" role="button">Drop files here or <u>browse</u></div>
+        <ul class="files"></ul>
+      </div>
+      <div class="zone" data-input="content">
+        <div class="zone-head"><span class="step">2</span><div><b>Content your AI tools read</b> <span class="opt">optional</span>
+          <div class="muted small">Emails (.eml), invoices and documents (.pdf / .docx / .html / .txt), ticket exports (.csv / .json), or a .zip of them. Checked for hidden instructions; never opened, rendered or run. You can scan content on its own.</div></div></div>
+        <input type="file" id="content" name="content" multiple>
+        <div class="drop" tabindex="0" role="button">Drop files here or <u>browse</u></div>
+        <ul class="files"></ul>
+      </div>
+      <div class="zone" data-input="indicators">
+        <div class="zone-head"><span class="step">3</span><div><b>Indicators</b> <span class="opt">optional</span>
+          <div class="muted small">Drop the FBI PSA or FLASH you saved (.txt / .html / .pdf) and SPOOR pulls the IPs out. Private and example addresses are skipped. Treat matches as leads: cloud IPs get reassigned.</div></div></div>
+        <input type="file" id="indicators" name="indicators" multiple>
+        <div class="drop" tabindex="0" role="button">Drop files here or <u>browse</u></div>
+        <ul class="files"></ul>
+      </div>
+      <div class="zone" data-input="settings">
+        <div class="zone-head"><span class="step">4</span><div><b>Settings or allowlist file</b> <span class="opt">optional</span>
+          <div class="muted small">A spoor-settings.json with your own scanners, approved AI users, trusted proxies and field mappings. Their findings are marked suppressed, never hidden. Create one with <code>spoor init</code>.</div></div></div>
+        <input type="file" id="settings" name="settings" accept=".json">
+        <div class="drop" tabindex="0" role="button">Drop spoor-settings.json or <u>browse</u></div>
+        <ul class="files"></ul>
+      </div>
+      <details class="tuning">
+        <summary><span class="step">5</span><b>Hunt settings</b> <span class="opt">optional · sensitivity, time window, proxies, column names</span></summary>
+        <div class="tuning-body">
+          <fieldset class="seg" id="sens"><legend>Sensitivity</legend></fieldset>
+          <div class="two">
+            <label>From (UTC)<input type="datetime-local" name="since" step="1"></label>
+            <label>To (UTC)<input type="datetime-local" name="until" step="1"></label>
+          </div>
+          <label>Trusted proxies / load balancers <span class="muted small">IPs or CIDRs, one per line. Requests from these use the real client from X-Forwarded-For.</span>
+            <textarea name="trusted_proxies" rows="2" placeholder="10.0.0.0/8&#10;203.0.113.10"></textarea></label>
+          <label>Column mapping <span class="muted small">Only if a file uses unusual column names. One per line: field = column.</span>
+            <textarea name="field_map" rows="2" placeholder="src = Client Address&#10;ts = When"></textarea></label>
+          <div class="muted small" id="fields-hint"></div>
+        </div>
+      </details>
+      <label class="check" id="saved-wrap" hidden><input type="checkbox" name="use_saved_iocs" checked> Also use indicator sets saved earlier: <span id="saved-list" class="mono"></span></label>
+      <div class="actions">
+        <button type="submit" class="btn primary">Run hunt</button>
+        <span class="muted small" id="limit"></span>
+      </div>
+    </form>
+    <aside class="side">
+      <div class="card">
+        <h2>New to SPOOR?</h2>
+        <p class="muted small">Run it on synthetic logs first. Every address and name in the demo is invented.</p>
+        <div class="row">
+          <form method="post" action="/demo" class="inline"><input type="hidden" name="csrf" class="csrf"><button class="btn" type="submit">Try the demo</button></form>
+          <a class="btn ghost" href="/help">Quick start</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="side-head"><h2>Hunts this session</h2>
+          <form method="post" action="/clear" class="inline" id="clear-form"><input type="hidden" name="csrf" class="csrf"><button class="btn ghost small" type="submit">Clear all</button></form></div>
+        <div id="runs"></div>
+      </div>
+      <div class="card privacy">
+        <h2>Your data</h2>
+        <ul>
+          <li>Runs only on this computer. Other devices on your network can't reach it.</li>
+          <li>Uploaded files go to a private temp folder and are deleted the moment the hunt finishes.</li>
+          <li>Reports stay in memory until you press Clear or close SPOOR.</li>
+          <li>Passwords, tokens and codes in URLs are masked in every report and export.</li>
+          <li>Share-safe exports swap usernames, internal IPs and hostnames for one-way aliases.</li>
+          <li>SPOOR detects. It never blocks, scans or contacts anything.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<main id="view-help" hidden>
+  <section class="hero">
+    <h1>Help &amp; quick start</h1>
+    <p class="muted">Everything you need to run a useful hunt in about fifteen minutes, including where to find each kind of log.</p>
+    <nav class="toc"><a href="#quick">Quick start</a><a href="#sources">Log sources</a><a href="#reading">Reading results</a><a href="#exports">Exports</a><a href="#cli">Command line</a><a href="#faq">FAQ</a><a href="#glossary">Glossary</a></nav>
+  </section>
+  <section class="card" id="quick"><h2>Quick start</h2><ol id="qs" class="qs"></ol></section>
+  <section class="card" id="sources"><h2>Where to find each log</h2><p class="muted small">You don't need all of them. Sign-ins plus web plus egress covers most of what the FBI describes.</p><div id="src-list" class="acc"></div></section>
+  <section class="card" id="reading"><h2>Reading the results</h2>
+    <div class="grid3">
+      <div><b>Score 0–100</b><p class="muted small">Each behavior adds points by severity. Three or more different behaviors from one source add a bonus. An indicator match alone is capped at 30.</p></div>
+      <div><b>Verdicts</b><p class="muted small"><span class="v-crit">70+ likely agentic attack</span> · <span class="v-high">40–69 suspicious automation</span> · <span class="v-med">15–39 worth a look</span> · below 15 low.</p></div>
+      <div><b>Storylines</b><p class="muted small">For each source scoring 40+, every step in time order with its attack stage, plus a "why this score" breakdown.</p></div>
+      <div><b>Blind spots</b><p class="muted small">"What SPOOR couldn't see" lists log types you didn't provide. A clean result only covers what it was given.</p></div>
+      <div><b>Suppressed</b><p class="muted small">Findings that matched your allowlist stay visible, struck through, so an allowlist can never quietly blind you.</p></div>
+      <div><b>Inputs table</b><p class="muted small">Shows how each file was read, which fields were found and any warnings. Check it first if results look thin.</p></div>
+    </div>
+  </section>
+  <section class="card" id="exports"><h2>Exports</h2><p class="muted small">Every format is generated on this computer. A share-safe export is redacted the same way in every format.</p><div id="fmt-list" class="grid3"></div></section>
+  <section class="card" id="cli"><h2>Command line</h2><p class="muted small">The same engine, for big log sets, automation and scheduled runs. Exit code 2 means suspicious or likely-agentic activity was found.</p><div id="cli-list" class="cli"></div></section>
+  <section class="card" id="faq"><h2>FAQ</h2><div id="faq-list" class="acc"></div></section>
+  <section class="card" id="glossary"><h2>Glossary</h2><dl id="gloss" class="gloss"></dl></section>
+</main>
+
+<div id="busy" class="busy" hidden><div class="busy-box"><div class="spinner" aria-hidden="true"></div><b>Hunting…</b><span class="muted small">Large log sets can take a minute. Everything stays on this computer.</span></div></div>
+<script>__JS__</script>
+</body>
+</html>

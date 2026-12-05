@@ -1,0 +1,36 @@
+title: Server Connecting To LLM API Or Known LLM Reseller
+id: 2a8d6f3b-7c95-4e01-b4d2-6e3f9a1c5b03
+status: experimental
+description: >
+  Outbound connections to large-language-model API endpoints from hosts that should
+  not use them (servers, domain controllers, app tiers). An agentic framework running
+  on a compromised host needs a model. The FLASH lists unexpected LLM endpoint calls
+  as a behavioral indicator. Mirrors SPOOR LLM001.
+references:
+  - https://www.ic3.gov/CSA/2026/261113.pdf
+author: SPOOR project
+date: 2026-12-05
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  llm:
+    cs-host|endswith:
+      - 'api.anthropic.com'
+      - 'api.openai.com'
+      - 'api.deepseek.com'
+      - 'open.bigmodel.cn'
+      - 'api.x.ai'
+      - 'api.moonshot.cn'
+      - 'generativelanguage.googleapis.com'
+      - 'openrouter.ai'
+      - 'xcai.pro'
+  filter_approved:
+    src_ip|cidr:
+      - '10.20.5.0/24'   # replace with subnets approved to use AI APIs
+  condition: llm and not filter_approved
+falsepositives:
+  - Approved AI integrations - list their source subnets in filter_approved
+level: medium

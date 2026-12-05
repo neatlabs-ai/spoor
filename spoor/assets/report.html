@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>SPOOR hunt report</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<script type="application/json" id="spoor-data">__DATA__</script>
+<div id="tlp" class="tlp" role="note"></div>
+<header class="top">
+  <div class="brand">
+    <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="22" r="3.2"/><circle cx="16" cy="15" r="3.2"/><circle cx="23" cy="8" r="3.2"/><circle cx="23" cy="22" r="1.6" class="dim"/><circle cx="9" cy="8" r="1.6" class="dim"/></svg>
+    <div><div class="name">SPOOR</div><div class="sub">Agentic attack hunt report</div></div>
+  </div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#sec-summary">Summary</a><a href="#sec-story">Storylines</a><a href="#sec-sources">Sources</a><a href="#sec-findings">Findings</a><a href="#sec-inj" id="nav-inj" hidden>Content</a><a href="#sec-about">Method</a>
+  </nav>
+  <div class="top-actions">
+    <span id="mode-pill" class="pill"></span>
+    <button id="btn-defang" class="btn ghost small" aria-pressed="true" title="Indicators are shown defanged (1.2.3[.]4) so nobody clicks or copies a live one by accident">Indicators: defanged</button>
+    <div class="menu">
+      <button id="btn-export" class="btn small primary" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+      <div id="export-menu" class="menu-pop" role="menu" hidden></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="banner" class="banner" role="note"></div>
+
+  <section class="hero" id="sec-summary">
+    <div>
+      <h1 id="headline"></h1>
+      <p id="subline" class="muted"></p>
+      <details class="howto">
+        <summary>How to read this report</summary>
+        <div class="howto-grid">
+          <div><b>Score (0–100)</b><span>Each behavior adds points by severity. Three or more different behaviors from one source add a bonus, because that agreement is what separates an automated agent from a noisy client. An indicator match on its own is capped at 30.</span></div>
+          <div><b>Verdicts</b><span><i class="dot v-crit"></i>70+ likely agentic attack · <i class="dot v-high"></i>40–69 suspicious automation · <i class="dot v-med"></i>15–39 worth a look · below 15 low.</span></div>
+          <div><b>Severity</b><span>Critical and high findings need action. Medium and low are context that strengthens or weakens a case.</span></div>
+          <div><b>Suppressed</b><span>Matched your allowlist (your own scanners, approved AI use). Shown struck-through so nothing is hidden silently.</span></div>
+          <div><b>Defanged indicators</b><span>Addresses appear as 203.0.113[.]45 so nobody clicks one by accident. Switch to live with the button at the top.</span></div>
+          <div><b>Leads, not proof</b><span>Findings tell you where to look. Confirm with the evidence rows and your own systems before acting.</span></div>
+        </div>
+      </details>
+    </div>
+    <div id="kpis" class="kpis"></div>
+  </section>
+
+  <section class="card split">
+    <div>
+      <h2>Bottom line</h2>
+      <ul id="bottom" class="bottom"></ul>
+      <div id="gaps"></div>
+    </div>
+    <div>
+      <h2>Priority actions</h2>
+      <ol id="actions" class="actions"></ol>
+      <details class="guidance"><summary>General hardening guidance from the alerts</summary><ol id="steps" class="steps"></ol></details>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div><h2>Activity over time</h2><p class="muted small">Events per interval across every file analyzed. Orange is traffic from sources scored 40 or higher.</p></div>
+      <button id="btn-chart-table" class="btn ghost small" aria-pressed="false">Show as table</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="chart" class="chart"></div>
+    <div id="chart-table" class="table-wrap" hidden></div>
+  </section>
+
+  <section class="card" id="sec-story">
+    <div class="card-head">
+      <div><h2>Attack storylines</h2><p class="muted small">What each high-scoring source did, in order, and exactly why it scored what it did.</p></div>
+    </div>
+    <div id="stories"></div>
+  </section>
+
+  <section class="card" id="sec-sources">
+    <div class="card-head">
+      <div><h2>Sources ranked</h2><p class="muted small">Select a row for its findings and evidence. IPs from a distributed spray are grouped into one row.</p></div>
+    </div>
+    <div id="entities" class="entities" role="list"></div>
+    <button id="btn-more-ent" class="btn ghost small more" hidden>Show all sources</button>
+  </section>
+
+  <section class="card" id="sec-findings">
+    <div class="card-head">
+      <div><h2>All findings</h2><p class="muted small">Filter by severity, detector or text. Suppressed findings matched your allowlist.</p></div>
+    </div>
+    <div class="filters">
+      <div id="sev-chips" class="chips" role="group" aria-label="Filter by severity"></div>
+      <select id="det-filter" aria-label="Filter by detector"><option value="">All detectors</option></select>
+      <input id="search" type="search" placeholder="Search source, user, path…" aria-label="Search findings">
+      <label class="check"><input type="checkbox" id="show-supp"> Show suppressed</label>
+    </div>
+    <div id="findings"></div>
+  </section>
+
+  <section class="card" id="sec-inj" hidden>
+    <div class="card-head">
+      <div><h2>Content flagged for prompt injection</h2><p class="muted small">Emails, tickets and documents your AI tools might read. Text is shown inert; invisible characters are made visible as ⟨U+…⟩.</p></div>
+    </div>
+    <div id="injection"></div>
+  </section>
+
+  <section class="card" id="sec-about">
+    <div class="card-head"><div><h2>How this was produced</h2><p class="muted small">What SPOOR read, how it read it, and the settings it used. Check here first if results look thin.</p></div></div>
+    <h3>Inputs</h3>
+    <div id="inputs"></div>
+    <div class="about">
+      <div><h3>Settings</h3><div id="settings"></div></div>
+      <div><h3>Indicator sets</h3><div id="iocsets"></div></div>
+      <div class="wide"><h3>Detectors</h3><div id="detref"></div></div>
+    </div>
+    <p class="muted small privacy" id="privacy"></p>
+  </section>
+</main>
+<div id="tip" class="tip" role="status" hidden></div>
+<script>__SCRIPT__</script>
+</body>
+</html>

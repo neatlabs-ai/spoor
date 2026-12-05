@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability in SPOOR
+    url: https://github.com/neatlabs-ai/spoor/security/advisories/new
+    about: Please report privately, not as a public issue.
+  - name: Report a cyber incident
+    url: https://www.ic3.gov
+    about: SPOOR is a hunting aid. Report incidents to the FBI's IC3 or your local field office.

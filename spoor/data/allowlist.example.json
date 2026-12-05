@@ -1,0 +1,7 @@
+{
+  "_readme": "Copy to allowlist.json and list YOUR OWN scanners, pentest vendors and approved AI users. Matches are still shown in the report but marked 'suppressed' so nothing is silently hidden.",
+  "ips": ["198.51.100.10", "10.20.0.0/16"],
+  "user_agent_contains": ["Qualys", "Nessus", "our-approved-scanner"],
+  "users": ["svc-vulnscan@example.com"],
+  "llm_allowed_sources": ["10.20.5.0/24"]
+}

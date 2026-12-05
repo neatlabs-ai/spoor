@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+spoor-demo/
+spoor-report*.html
+spoor-*.json
+allowlist.json
+# never commit real logs or real reports
+logs/
+reports/
+*.log
+!tests/**/*.log

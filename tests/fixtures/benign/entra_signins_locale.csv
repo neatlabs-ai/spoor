@@ -1,0 +1,91 @@
+Date (UTC),Request ID,User agent,User,Username,Application,IP address,Status,Sign-in error code,Failure reason
+"12/7/2026, 1:00:00 PM",r,Mozilla/5.0,staff00,staff00@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:00:15 PM",r,Mozilla/5.0,staff00,staff00@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:00:40 PM",r,Mozilla/5.0,staff00,staff00@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:00:50 PM",r,Mozilla/5.0,staff01,staff01@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:01:05 PM",r,Mozilla/5.0,staff01,staff01@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:01:30 PM",r,Mozilla/5.0,staff01,staff01@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:01:40 PM",r,Mozilla/5.0,staff02,staff02@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:01:55 PM",r,Mozilla/5.0,staff02,staff02@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:02:20 PM",r,Mozilla/5.0,staff02,staff02@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:02:30 PM",r,Mozilla/5.0,staff03,staff03@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:02:45 PM",r,Mozilla/5.0,staff03,staff03@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:03:10 PM",r,Mozilla/5.0,staff03,staff03@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:03:20 PM",r,Mozilla/5.0,staff04,staff04@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:03:35 PM",r,Mozilla/5.0,staff04,staff04@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:04:00 PM",r,Mozilla/5.0,staff04,staff04@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:04:10 PM",r,Mozilla/5.0,staff05,staff05@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:04:25 PM",r,Mozilla/5.0,staff05,staff05@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:04:50 PM",r,Mozilla/5.0,staff05,staff05@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:05:00 PM",r,Mozilla/5.0,staff06,staff06@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:05:15 PM",r,Mozilla/5.0,staff06,staff06@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:05:40 PM",r,Mozilla/5.0,staff06,staff06@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:05:50 PM",r,Mozilla/5.0,staff07,staff07@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:06:05 PM",r,Mozilla/5.0,staff07,staff07@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:06:30 PM",r,Mozilla/5.0,staff07,staff07@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:06:40 PM",r,Mozilla/5.0,staff08,staff08@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:06:55 PM",r,Mozilla/5.0,staff08,staff08@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:07:20 PM",r,Mozilla/5.0,staff08,staff08@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:07:30 PM",r,Mozilla/5.0,staff09,staff09@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:07:45 PM",r,Mozilla/5.0,staff09,staff09@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:08:10 PM",r,Mozilla/5.0,staff09,staff09@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:08:20 PM",r,Mozilla/5.0,staff10,staff10@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:08:35 PM",r,Mozilla/5.0,staff10,staff10@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:09:00 PM",r,Mozilla/5.0,staff10,staff10@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:09:10 PM",r,Mozilla/5.0,staff11,staff11@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:09:25 PM",r,Mozilla/5.0,staff11,staff11@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:09:50 PM",r,Mozilla/5.0,staff11,staff11@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:10:00 PM",r,Mozilla/5.0,staff12,staff12@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:10:15 PM",r,Mozilla/5.0,staff12,staff12@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:10:40 PM",r,Mozilla/5.0,staff12,staff12@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:10:50 PM",r,Mozilla/5.0,staff13,staff13@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:11:05 PM",r,Mozilla/5.0,staff13,staff13@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:11:30 PM",r,Mozilla/5.0,staff13,staff13@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:11:40 PM",r,Mozilla/5.0,staff14,staff14@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:11:55 PM",r,Mozilla/5.0,staff14,staff14@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:12:20 PM",r,Mozilla/5.0,staff14,staff14@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:12:30 PM",r,Mozilla/5.0,staff15,staff15@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:12:45 PM",r,Mozilla/5.0,staff15,staff15@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:13:10 PM",r,Mozilla/5.0,staff15,staff15@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:13:20 PM",r,Mozilla/5.0,staff16,staff16@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:13:35 PM",r,Mozilla/5.0,staff16,staff16@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:14:00 PM",r,Mozilla/5.0,staff16,staff16@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:14:10 PM",r,Mozilla/5.0,staff17,staff17@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:14:25 PM",r,Mozilla/5.0,staff17,staff17@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:14:50 PM",r,Mozilla/5.0,staff17,staff17@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:15:00 PM",r,Mozilla/5.0,staff18,staff18@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:15:15 PM",r,Mozilla/5.0,staff18,staff18@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:15:40 PM",r,Mozilla/5.0,staff18,staff18@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:15:50 PM",r,Mozilla/5.0,staff19,staff19@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:16:05 PM",r,Mozilla/5.0,staff19,staff19@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:16:30 PM",r,Mozilla/5.0,staff19,staff19@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:16:40 PM",r,Mozilla/5.0,staff20,staff20@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:16:55 PM",r,Mozilla/5.0,staff20,staff20@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:17:20 PM",r,Mozilla/5.0,staff20,staff20@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:17:30 PM",r,Mozilla/5.0,staff21,staff21@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:17:45 PM",r,Mozilla/5.0,staff21,staff21@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:18:10 PM",r,Mozilla/5.0,staff21,staff21@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:18:20 PM",r,Mozilla/5.0,staff22,staff22@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:18:35 PM",r,Mozilla/5.0,staff22,staff22@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:19:00 PM",r,Mozilla/5.0,staff22,staff22@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:19:10 PM",r,Mozilla/5.0,staff23,staff23@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:19:25 PM",r,Mozilla/5.0,staff23,staff23@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:19:50 PM",r,Mozilla/5.0,staff23,staff23@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:20:00 PM",r,Mozilla/5.0,staff24,staff24@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:20:15 PM",r,Mozilla/5.0,staff24,staff24@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:20:40 PM",r,Mozilla/5.0,staff24,staff24@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:20:50 PM",r,Mozilla/5.0,staff25,staff25@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:21:05 PM",r,Mozilla/5.0,staff25,staff25@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:21:30 PM",r,Mozilla/5.0,staff25,staff25@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:21:40 PM",r,Mozilla/5.0,staff26,staff26@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:21:55 PM",r,Mozilla/5.0,staff26,staff26@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:22:20 PM",r,Mozilla/5.0,staff26,staff26@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:22:30 PM",r,Mozilla/5.0,staff27,staff27@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:22:45 PM",r,Mozilla/5.0,staff27,staff27@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:23:10 PM",r,Mozilla/5.0,staff27,staff27@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:23:20 PM",r,Mozilla/5.0,staff28,staff28@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:23:35 PM",r,Mozilla/5.0,staff28,staff28@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:24:00 PM",r,Mozilla/5.0,staff28,staff28@example.com,Office 365,198.18.0.80,Success,0,
+"12/7/2026, 1:24:10 PM",r,Mozilla/5.0,staff29,staff29@example.com,Office 365,198.18.0.80,Failure,50126,Invalid username or password
+"12/7/2026, 1:24:25 PM",r,Mozilla/5.0,staff29,staff29@example.com,Office 365,198.18.0.80,Interrupted,50074,Strong Authentication is required.
+"12/7/2026, 1:24:50 PM",r,Mozilla/5.0,staff29,staff29@example.com,Office 365,198.18.0.80,Success,0,

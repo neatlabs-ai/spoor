@@ -1,0 +1,35 @@
+title: Password Spray Against ADFS, Exchange EWS Or OWA
+id: 9c4e2b7a-3f18-4d6e-a2c5-7b1e0d9f4a02
+status: experimental
+description: >
+  Many failed authentications against ADFS, EWS or OWA endpoints from one source in a
+  short window. The PSA describes ADFS and Azure AD/B2C authentication probing,
+  Exchange/EWS authentication testing and spraying through proxy infrastructure.
+  Mirrors SPOOR AUTH001. For the distributed (many-IP) variant, see spoor_hunts.kql/spl.
+references:
+  - https://www.ic3.gov/PSA/2026/PSA261205
+author: SPOOR project
+date: 2026-12-05
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+logsource:
+  category: webserver
+detection:
+  endpoint:
+    cs-uri-stem|contains:
+      - '/adfs/ls'
+      - '/adfs/oauth2'
+      - '/adfs/services/trust'
+      - '/EWS/Exchange.asmx'
+      - '/owa/auth'
+      - '/autodiscover/'
+  failed:
+    sc-status:
+      - 401
+      - 403
+  condition: endpoint and failed | count(cs-username) by c-ip > 10
+timeframe: 30m
+falsepositives:
+  - Misconfigured mail clients retrying an expired password (usually a single username)
+level: high

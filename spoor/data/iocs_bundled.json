@@ -1,0 +1,10 @@
+{
+  "name": "bundled",
+  "source": "SPOOR bundled set",
+  "caveat": "Domain reported in public write-ups of FBI FLASH-20261113-001 as an LLM API reseller used with ARTEX. Confirm against your own copy of the FLASH before acting. SPOOR ships no IP addresses: import them from the alert you saved (spoor iocs import).",
+  "meta": {"reviewed": "2026-12-05"},
+  "ips": [],
+  "domains": [
+    {"value": "xcai.pro", "context": "LLM API reseller named in FBI FLASH-20261113-001 (verify against the FLASH)"}
+  ]
+}

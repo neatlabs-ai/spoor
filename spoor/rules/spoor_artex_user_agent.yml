@@ -1,0 +1,31 @@
+title: ARTEX Or Friendly-Scanner User Agent On Web Requests
+id: 5d2f7c1e-8a41-4c3b-9b7e-0f6a1d2c3e01
+status: experimental
+description: >
+  Detects user agents carrying the ARTEX fingerprint (for example "artex-auth-pentest")
+  or the reassuring keywords ARTEX switches to after enumeration ("authorized",
+  "security-scan"). Mirrors SPOOR UA001/UA002. Source: IC3 PSA I-120526-PSA.
+references:
+  - https://www.ic3.gov/PSA/2026/PSA261205
+author: SPOOR project
+date: 2026-12-05
+tags:
+  - attack.reconnaissance
+  - attack.t1595
+  - attack.defense-evasion
+  - attack.t1036
+logsource:
+  category: webserver
+detection:
+  artex:
+    cs-user-agent|contains: 'artex'
+  friendly:
+    cs-user-agent|contains:
+      - 'authorized'
+      - 'security-scan'
+      - 'securityscan'
+      - 'pentest'
+  condition: artex or friendly
+falsepositives:
+  - Your own approved vulnerability scanners or pentest vendors - exclude their source IPs
+level: high

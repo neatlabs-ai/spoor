@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: pip install ".[dev,full]"
+      - run: pytest -q
+      - name: Demo end to end, every export format
+        run: spoor demo -o demo-out --all-formats
+      - name: Hunt the format fixtures
+        shell: bash
+        run: |
+          spoor hunt tests/fixtures --formats all -o fixture-out -q || test $? -eq 2
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit ".[full]"
+      - name: Check dependencies for known vulnerabilities
+        run: pip-audit

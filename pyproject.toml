@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spoor"
+version = "0.2.2"
+description = "Local-only, detect-only hunting for ARTEX-style agentic ('super intelligence') attacks in your logs, from FBI FLASH-20261113-001 and IC3 PSA I-120526-PSA."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NEATLABS (Security 360, LLC)" }]
+keywords = ["threat-hunting", "dfir", "artex", "agentic-ai", "password-spray", "prompt-injection", "blue-team"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Intended Audience :: Information Technology",
+  "Environment :: Web Environment",
+  "Environment :: Console",
+]
+dependencies = [
+  "flask>=3.0,<4",
+  "reportlab>=4.0",
+  "openpyxl>=3.1,<4",
+  "python-docx>=1.1,<2",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=5,<7"]
+server = ["waitress>=3,<4"]
+full = ["pypdf>=5,<7", "waitress>=3,<4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+spoor = "spoor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/neatlabs-ai/spoor"
+Issues = "https://github.com/neatlabs-ai/spoor/issues"
+
+[tool.setuptools.packages.find]
+include = ["spoor*"]
+
+[tool.setuptools.package-data]
+"spoor.assets" = ["*.html", "*.css", "*.js"]
+"spoor.data" = ["*.json"]
+"spoor.rules" = ["*.yml", "*.kql", "*.spl", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

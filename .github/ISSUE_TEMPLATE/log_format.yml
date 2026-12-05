@@ -1,0 +1,15 @@
+name: New log format
+description: Ask SPOOR to read a log source it doesn't recognize yet
+labels: [log-format]
+body:
+  - type: input
+    id: product
+    attributes: {label: Product / log source, placeholder: "e.g. Palo Alto GlobalProtect"}
+    validations: {required: true}
+  - type: textarea
+    id: sample
+    attributes: {label: "Two or three SYNTHETIC sample lines", description: "Replace every real IP with 203.0.113.x and every name with example.com. Never paste real data.", render: text}
+    validations: {required: true}
+  - type: textarea
+    id: inspect
+    attributes: {label: "Output of `spoor inspect <file>`", render: text}

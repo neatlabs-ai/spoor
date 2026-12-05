@@ -1,0 +1,63 @@
+// SPOOR hunt pack - Microsoft Sentinel / Defender XDR
+// Based on FBI FLASH-20261113-001 and IC3 PSA I-120526-PSA. Tune thresholds and time windows.
+
+// --- UA001 / UA002: ARTEX and "friendly" user agents in IIS / ADFS / EWS logs
+W3CIISLog
+| where TimeGenerated > ago(14d)
+| where csUserAgent has "artex" or csUserAgent has_any ("authorized", "security-scan", "securityscan", "pentest")
+| summarize Requests=count(), Paths=dcount(csUriStem), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),
+            UAs=make_set(csUserAgent, 5) by cIP
+| order by Requests desc;
+
+// --- AUTH001: one source, many failed accounts (Entra ID)
+SigninLogs
+| where TimeGenerated > ago(7d) and ResultType in ("50126", "50053", "50055", "50057")
+| summarize FailedUsers=dcount(UserPrincipalName), Attempts=count(), Apps=make_set(AppDisplayName, 5),
+            UAs=make_set(UserAgent, 5) by IPAddress, bin(TimeGenerated, 30m)
+| where FailedUsers >= 10
+| join kind=leftouter (
+    SigninLogs | where TimeGenerated > ago(7d) and ResultType == "0"
+    | summarize SuccessUsers=make_set(UserPrincipalName, 20) by IPAddress) on IPAddress
+| order by FailedUsers desc;
+
+// --- AUTH002: distributed spray - many IPs, few tries each, many accounts in an hour
+SigninLogs
+| where TimeGenerated > ago(7d) and ResultType in ("50126", "50053")
+| summarize TriesPerIP=count(), Users=make_set(UserPrincipalName, 50) by IPAddress, Hour=bin(TimeGenerated, 1h)
+| where TriesPerIP <= 3
+| summarize LightIPs=dcount(IPAddress), DistinctUsers=dcount(tostring(Users)), IPs=make_set(IPAddress, 100) by Hour
+| where LightIPs >= 10
+| order by LightIPs desc;
+
+// --- ENUM002: API schema / Oracle HCM describe collection (web logs)
+W3CIISLog
+| where TimeGenerated > ago(14d)
+| where csUriStem matches regex @"(?i)/openapi\.json|/swagger|/api-docs|/\$metadata|/graphql|/hcmRestApi/resources/.*/describe"
+| summarize SchemaCalls=count(), Distinct=dcount(csUriStem), Paths=make_set(csUriStem, 20) by cIP
+| where Distinct >= 3 or Paths has "hcmRestApi"
+| order by Distinct desc;
+
+// --- NHI001: service principal sign-ins from IPs that also failed user sign-ins
+let noisy = SigninLogs | where TimeGenerated > ago(7d) and ResultType != "0"
+  | summarize Fails=count() by IPAddress | where Fails >= 20;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(7d)
+| join kind=inner noisy on IPAddress
+| project TimeGenerated, ServicePrincipalName, AppId, IPAddress, ResultType, Fails, ResourceDisplayName;
+
+// --- SEQ001: sequential account creation within seconds
+AuditLogs
+| where TimeGenerated > ago(14d) and OperationName == "Add user"
+| extend Target = tostring(TargetResources[0].userPrincipalName)
+| extend Prefix = extract(@"^(.*?\D)\d+@", 1, Target)
+| where isnotempty(Prefix)
+| summarize Created=count(), Accounts=make_list(Target, 20), Span=max(TimeGenerated)-min(TimeGenerated) by Prefix, bin(TimeGenerated, 1m)
+| where Created >= 4;
+
+// --- LLM001: hosts calling LLM APIs (Defender for Endpoint network events)
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where RemoteUrl has_any ("api.anthropic.com", "api.openai.com", "api.deepseek.com", "open.bigmodel.cn", "api.x.ai",
+                           "api.moonshot.cn", "generativelanguage.googleapis.com", "openrouter.ai", "xcai.pro")
+| summarize Calls=count(), Urls=make_set(RemoteUrl, 10), Procs=make_set(InitiatingProcessFileName, 10) by DeviceName
+| order by Calls desc;

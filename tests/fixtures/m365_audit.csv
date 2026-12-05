@@ -1,0 +1,13 @@
+CreationDate,UserIds,Operations,AuditData
+2026-12-03T15:00:00,m0@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:00"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m0@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:01,m1@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:01"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m1@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:02,m2@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:02"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m2@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:03,m3@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:03"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m3@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:04,m4@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:04"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m4@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:05,m5@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:05"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m5@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:06,m6@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:06"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m6@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:07,m7@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:07"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m7@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:08,m8@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:08"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m8@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:09,m9@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:09"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m9@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:10,m10@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:10"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m10@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"
+2026-12-03T15:00:11,m11@example.com,UserLoginFailed,"{""CreationTime"": ""2026-12-03T15:00:11"", ""Operation"": ""UserLoginFailed"", ""UserId"": ""m11@example.com"", ""ClientIP"": ""203.0.113.60"", ""ResultStatus"": ""Failed""}"

@@ -1,0 +1,36 @@
+`comment("SPOOR hunt pack - Splunk. Based on FBI FLASH-20261113-001 and IC3 PSA I-120526-PSA. Adjust index/sourcetype names.")`
+
+`comment("UA001/UA002 - ARTEX and friendly user agents")`
+index=web (sourcetype=access_combined OR sourcetype=ms:iis:auto)
+| eval ua=coalesce(useragent, http_user_agent, cs_User_Agent)
+| where match(ua, "(?i)artex|authori[sz]ed|security-?scan|pen-?test")
+| stats count AS requests dc(uri_path) AS paths min(_time) AS first max(_time) AS last values(ua) AS uas BY src_ip
+| sort - requests
+
+`comment("AUTH001 - spray against ADFS / EWS / OWA from one source")`
+index=web uri_path IN ("/adfs/ls*", "/adfs/oauth2*", "/EWS/Exchange.asmx*", "/owa/auth*", "/autodiscover/*") status IN (401, 403)
+| bin _time span=30m
+| stats dc(user) AS failed_users count AS attempts values(useragent) AS uas BY src_ip, _time
+| where failed_users >= 10
+
+`comment("AUTH002 - distributed spray: many IPs, <=3 tries each, within an hour")`
+index=azure sourcetype=azure:aad:signin status.errorCode IN (50126, 50053)
+| bin _time span=1h
+| stats count AS tries values(userPrincipalName) AS users BY ipAddress, _time
+| where tries <= 3
+| stats dc(ipAddress) AS light_ips dc(users) AS distinct_users BY _time
+| where light_ips >= 10
+
+`comment("SPD003 - sub-second change of approach after a failure")`
+index=web status>=400
+| sort 0 src_ip _time
+| streamstats current=f last(_time) AS prev_time last(uri) AS prev_uri BY src_ip
+| eval delta=_time-prev_time
+| where delta < 1 AND uri!=prev_uri
+| stats count AS fast_retries BY src_ip
+| where fast_retries >= 10
+
+`comment("LLM001 - hosts calling LLM APIs")`
+index=proxy dest_host IN ("api.anthropic.com", "api.openai.com", "api.deepseek.com", "open.bigmodel.cn", "api.x.ai", "api.moonshot.cn", "generativelanguage.googleapis.com", "openrouter.ai", "xcai.pro")
+| stats count AS calls values(dest_host) AS providers BY src_ip
+| sort - calls

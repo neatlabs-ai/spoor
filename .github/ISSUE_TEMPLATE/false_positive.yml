@@ -1,0 +1,21 @@
+name: False positive / missed detection
+description: A detector fired on normal traffic, or missed something it should catch
+labels: [detection-tuning]
+body:
+  - type: markdown
+    attributes:
+      value: "**Redact before posting.** Describe the pattern; don't paste real logs."
+  - type: input
+    id: detector
+    attributes: {label: Detector ID, placeholder: "e.g. SPD001"}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes: {label: Type, options: [False positive, Missed detection]}
+  - type: textarea
+    id: pattern
+    attributes: {label: The traffic pattern, description: "What the legitimate (or malicious) activity looked like: rates, endpoints, user agents, log source"}
+    validations: {required: true}
+  - type: input
+    id: sensitivity
+    attributes: {label: Sensitivity preset used, placeholder: balanced}
