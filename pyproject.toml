@@ -27,9 +27,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-pdf = ["pypdf>=5,<7"]
+pdf = ["pypdf>=7.2.0,<8"]
 server = ["waitress>=3,<4"]
-full = ["pypdf>=5,<7", "waitress>=3,<4"]
+full = ["pypdf>=7.2.0,<8", "waitress>=3,<4"]
 dev = ["pytest>=8"]
 
 [project.scripts]
